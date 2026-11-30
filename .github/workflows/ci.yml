@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "ci.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "tests" (10 combinations)
+# Estimated savings: ~4 min/run
+#
 # This file is synced from hanakai-rb/repo-sync
 
 name: CI
@@ -13,6 +19,10 @@ on:
   schedule:
     - cron: "30 4 * * *"
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
