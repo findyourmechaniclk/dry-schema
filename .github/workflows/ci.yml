@@ -21,6 +21,7 @@ jobs:
     name: Tests (Ruby ${{ matrix.ruby }})
     runs-on: ${{ matrix.runner || 'ubuntu-latest' }}
     continue-on-error: ${{ matrix.optional || false }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -68,7 +69,7 @@ jobs:
           name: ci-ruby-${{ matrix.ruby }}
           pr-number: ${{ github.event.pull_request.number }}
           comment-tag: ruby-${{ matrix.ruby }}-optional-failure
-          message: "ℹ️ Optional job failed: Ruby ${{ matrix.ruby }}"
+          message: "⚡ Optional job failed: Ruby ${{ matrix.ruby }}"
           mode: ${{ steps.test.outputs.optional_fail == 'true' && 'upsert' || 'delete' }}
 
   workflow-keepalive:
@@ -113,5 +114,3 @@ jobs:
               .addRaw(`Triggered release workflow for <code>${tag}</code>`)
               .addLink("View release workflow", workflowUrl)
               .write();
-  
-
